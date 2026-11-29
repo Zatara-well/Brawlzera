@@ -8867,7 +8867,7 @@ function registrarEventosTouchCanvas() {
     }
   }, { passive: false });
 
-  function encerrarToques(e) {
+    function encerrarToques(e) {
     if (estadoJogo === "MAP_MAKER") {
       arrastandoCameraEditor = false;
     }
@@ -8887,12 +8887,16 @@ function registrarEventosTouchCanvas() {
 
       if (joyDir.ativo && t.identifier === joyDir.id) {
         if (estadoJogo === "JOGANDO" && !celebracaoGol.ativo && jogador && jogador.vida > 0) {
-          if (abs(joyDir.dx) > 0.15 || abs(joyDir.dy) > 0.15) {
+          let arrastou = dist(joyDir.baseX, joyDir.baseY, joyDir.knobX, joyDir.knobY) > 10;
+          if (arrastou) {
+            // Arrastou o botão: atira na direção manual
             jogador.angulo = atan2(joyDir.dy, joyDir.dx);
+            jogador.atacar();
           } else {
-            mirarInimigoMaisProximoMobile();
+            // Apenas apertou (toque rápido): Auto-Fire estilo Brawl Stars
+            let alvoAuto = mirarInimigoMaisProximoMobile();
+            jogador.atacar(alvoAuto);
           }
-          jogador.atacar();
         }
         joyDir.ativo = false;
         joyDir.id = -1;
@@ -8906,12 +8910,16 @@ function registrarEventosTouchCanvas() {
 
       if (joySuper.ativo && t.identifier === joySuper.id) {
         if (estadoJogo === "JOGANDO" && !celebracaoGol.ativo && jogador && jogador.vida > 0 && jogador.superCarga >= 100) {
-          if (abs(joySuper.dx) > 0.15 || abs(joySuper.dy) > 0.15) {
+          let arrastouSuper = dist(joySuper.baseX, joySuper.baseY, joySuper.knobX, joySuper.knobY) > 10;
+          if (arrastouSuper) {
+            // Arrastou o botão Super: mira manual
             jogador.angulo = atan2(joySuper.dy, joySuper.dx);
+            jogador.usarSuper();
           } else {
+            // Apenas apertou o botão Super: Auto-Fire da Super
             mirarInimigoMaisProximoMobile();
+            jogador.usarSuper();
           }
-          jogador.usarSuper();
         }
         modoMira = "ATAQUE";
         joySuper.ativo = false;
@@ -8923,6 +8931,7 @@ function registrarEventosTouchCanvas() {
       }
     }
   }
+
   
   window.addEventListener("touchend", encerrarToques, { passive: false });
   window.addEventListener("touchcancel", encerrarToques, { passive: false });
@@ -8943,17 +8952,19 @@ function atualizarKnobJoystick(joy, tx, ty) {
 }
 
 function mirarInimigoMaisProximoMobile() {
-  if (!jogador) return;
+  if (!jogador) return null;
+
+  // Se estiver com a bola no Fute-Brawl, chuta direto para o gol
   if (modoSelecionado === "FUTEBRAWL" && bola && bola.posse === jogador) {
-  let golY = jogador.time === "AZUL" ? 125 : mundoAltura - 125;
-  jogador.angulo = atan2(golY - jogador.y, mundoLargura / 2 - jogador.x);
-  return;
-}
+    let golY = jogador.time === "AZUL" ? 125 : mundoAltura - 125;
+    jogador.angulo = atan2(golY - jogador.y, mundoLargura / 2 - jogador.x);
+    return null;
+  }
   
   let alvo = null;
   let menorD = Infinity;
   for (let ini of inimigos) {
-    if (ini.vida > 0) {
+    if (ini.vida > 0 && inimigoReveladoNaMoita(ini)) {
       let d = dist(jogador.x, jogador.y, ini.x, ini.y);
       if (d < menorD) {
         menorD = d;
@@ -8961,10 +8972,14 @@ function mirarInimigoMaisProximoMobile() {
       }
     }
   }
-  if (alvo && menorD < 480) {
+
+  if (alvo && menorD <= 480) {
     jogador.angulo = atan2(alvo.y - jogador.y, alvo.x - jogador.x);
+    return alvo;
   }
+  return null;
 }
+
 
 function desenharControlesMobile() {
   if (!ehMobile && touches.length === 0) return;
