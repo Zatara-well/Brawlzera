@@ -3388,7 +3388,6 @@ if (ehBotaoDireito || ferramentaEditor === "CAMERA") {
       cliquePonteiroInicio = { x: cx, y: cy };
       cliquePonteiroBotaoDireito = ehBotaoDireito;
     }
-  }
   } else if (estadoJogo === "FIM") {
     if (cx >= width / 2 - 125 && cx <= width / 2 + 125 && cy >= height - 74 && cy <= height - 18) {
       estadoJogo = "MENU";
