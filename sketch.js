@@ -580,7 +580,7 @@ function setup() {
       if (e.key.toLowerCase() === "j" || e.key.toLowerCase() === "z") {
         jogador.atacar();
       }
-      if (e.key.toLowerCase() === "r") {
+      if (e.key.toLowerCase() === "q") {
         executarAutoFirePC();
       }
       if (e.code === "Space" || e.key.toLowerCase() === "e" || e.key.toLowerCase() === "k") {
