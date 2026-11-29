@@ -389,7 +389,9 @@ function alternarTelaCheiaProporcional() {
 function aplicarEscalaProporcionalCanvas() {
   if (!cnv || !cnv.elt) return;
 
-  if (modoTelaCheia) {
+  let preencherTela = modoTelaCheia || ehMobile || window.innerWidth <= 950;
+
+  if (preencherTela) {
     let fatorEscala = min(window.innerWidth / width, window.innerHeight / height);
     let novaLargura = Math.floor(width * fatorEscala);
     let novaAltura = Math.floor(height * fatorEscala);
