@@ -845,14 +845,6 @@ function desenharMenu() {
   text("Toque para alterar", 52, 37);
   textAlign(CENTER, CENTER);
 
-  if (!ehMobile) {
-    fill(255, 230, 100);
-    textSize(11);
-    textAlign(RIGHT, CENTER);
-    text("WASD: Mover | Esq: Mirar | R: Auto-Fire | Dir/Espaço: Super | ESC: Tela Cheia", width - 15, height - 22);
-    textAlign(CENTER, CENTER);
-  }
-
   noStroke();
   fill(10, 25, 60, 140);
   ellipse(width / 2, 412, 225, 64);
@@ -983,9 +975,8 @@ function desenharMenu() {
   textSize(28);
   text("JOGAR", jogarX + jogarW / 2 + 2, jogarY + jogarH / 2 + 2);
   fill(255);
-    text("JOGAR", jogarX + jogarW / 2, jogarY + jogarH / 2);
+  text("JOGAR", jogarX + jogarW / 2, jogarY + jogarH / 2);
 
-    // Botão discreto de Login Gmail (Host) no topo direito do Lobby
   let btnHostX = width - 178;
   let btnHostY = 62;
   let btnHostW = 164;
@@ -1010,7 +1001,6 @@ function desenharMenu() {
     text("LOGIN HOST (GMAIL)", btnHostX + btnHostW / 2, btnHostY + btnHostH / 2);
   }
 
-  // Botão MAP MAKER: SÓ APARECE SE O GMAIL LOGADO FOR DO HOST AUTORIZADO
   if (ehHostAutorizado) {
     let btnMX = 680;
     let btnMY = 255;
@@ -2094,7 +2084,7 @@ function desenharCoracaoFavoritoCard(cx, cy, escala = 1.0) {
 // ==========================================
 // RETRATOS DOS ROSTOS NOS CARDS (ESTILO BRAWL STARS)
 // ==========================================
-function desenharRetratoCardBrawler(id, x, y, w, h, raioCanto = 14) {
+function desenharRetratoCardBrawler(id, x, y, w, h, raioCanto = 12) {
   let ctx = drawingContext;
   ctx.save();
   ctx.beginPath();
@@ -2105,19 +2095,24 @@ function desenharRetratoCardBrawler(id, x, y, w, h, raioCanto = 14) {
   }
   ctx.clip();
 
-  let escalaRetrato = min(w / 215, h / 138);
-  let centroX = w > h * 1.1 ? x + w * 0.43 : x + w * 0.48;
-  let centroY = y + h * 0.55;
+  let escalaRetrato = min(w / 225, h / 145);
+  let centroX = x + w * 0.52;
+  let centroY = y + h * 0.54;
 
   if (id === "ASH") {
     noStroke();
     fill(185, 38, 235);
     rect(x, y, w, h);
 
+    // Raios de fundo sutis
+    fill(205, 65, 250, 110);
+    triangle(x + w * 0.5, y + h * 0.5, x, y, x + w * 0.45, y);
+    triangle(x + w * 0.5, y + h * 0.5, x + w, y + h * 0.15, x + w, y + h * 0.7);
+
     push();
     translate(centroX, centroY);
     scale(escalaRetrato);
-    rotate(-0.07);
+    rotate(-0.06);
 
     fill(44, 172, 228);
     stroke(12, 16, 24);
@@ -2224,6 +2219,9 @@ function desenharRetratoCardBrawler(id, x, y, w, h, raioCanto = 14) {
     noStroke();
     fill(188, 36, 238);
     rect(x, y, w, h);
+
+    fill(208, 65, 252, 110);
+    triangle(x + w * 0.5, y + h * 0.5, x + w * 0.1, y, x + w * 0.7, y);
 
     push();
     translate(centroX, centroY);
@@ -2394,6 +2392,9 @@ function desenharRetratoCardBrawler(id, x, y, w, h, raioCanto = 14) {
     fill(42, 208, 42);
     rect(x, y, w, h);
 
+    fill(75, 232, 75, 115);
+    triangle(x + w * 0.5, y + h * 0.5, x + w * 0.25, y, x + w * 0.85, y);
+
     push();
     translate(centroX, centroY);
     scale(escalaRetrato);
@@ -2491,6 +2492,9 @@ function desenharRetratoCardBrawler(id, x, y, w, h, raioCanto = 14) {
     fill(42, 208, 42);
     rect(x, y, w, h);
 
+    fill(75, 232, 75, 115);
+    triangle(x + w * 0.5, y + h * 0.5, x + w * 0.25, y, x + w * 0.85, y);
+
     push();
     translate(centroX, centroY);
     scale(escalaRetrato);
@@ -2551,16 +2555,19 @@ function desenharRetratoCardBrawler(id, x, y, w, h, raioCanto = 14) {
     pop();
   }
 
+  // Sombra sutil na base do card para destacar o nome branco do brawler
+  let grad = ctx.createLinearGradient(x, y + h * 0.62, x, y + h);
+  grad.addColorStop(0, "rgba(10, 14, 22, 0)");
+  grad.addColorStop(1, "rgba(10, 14, 22, 0.42)");
+  ctx.fillStyle = grad;
+  ctx.fillRect(x, y + h * 0.62, w, h * 0.38);
+
   ctx.restore();
 }
 
-// ==========================================
-// SUBTELA 1: LISTA DE BRAWLERS (CARDS ESTILO BRAWL STARS)
-// ==========================================
 function desenharTelaBrawlers() {
   background(22, 66, 152);
 
-  // Marca d'água sutil de fundo
   noStroke();
   fill(35, 92, 195, 130);
   ellipse(width / 2, height / 2 + 10, 740, 520);
@@ -2569,21 +2576,12 @@ function desenharTelaBrawlers() {
   let cardW = 252;
   let cardH = 148;
   let gapX = 18;
-  let gapY = 30; // Espaço extra vertical para a chama de nível 11 e o escudo transbordarem
+  let gapY = 24;
   let startX = (width - (cols * cardW + (cols - 1) * gapX)) / 2;
   let startY = 92 - scrollBrawlers;
 
-  // Dados visuais dos cards (Troféus, progresso da barra azul e ranque)
-  let statsCard = {
-    ASH: { trofeus: "977", prog: 0.72, ranque: "1" },
-    TRUNK: { trofeus: "714", prog: 0.68, ranque: "1" },
-    COLT: { trofeus: "842", prog: 0.65, ranque: "1" },
-    BARLEY: { trofeus: "650", prog: 0.58, ranque: "1" }
-  };
-
   for (let i = 0; i < DADOS_BRAWLERS.length; i++) {
     let item = DADOS_BRAWLERS[i];
-    let infoStats = statsCard[item.id] || { trofeus: "500", prog: 0.6, ranque: "1" };
     let col = i % cols;
     let row = floor(i / cols);
     let cxCard = startX + col * (cardW + gapX);
@@ -2597,10 +2595,6 @@ function desenharTelaBrawlers() {
       mouseY >= cyCard &&
       mouseY <= cyCard + cardH;
 
-    let ladoW = 42; // Largura da coluna lateral direita (Nível + 3 ícones)
-    let retratoW = cardW - ladoW;
-    let barraBaseH = 15;
-    let retratoH = cardH - barraBaseH;
     let raioCard = 12;
 
     // 1. Sombra inferior sólida do card
@@ -2612,108 +2606,34 @@ function desenharTelaBrawlers() {
     fill(12, 16, 24);
     rect(cxCard, cyCard, cardW, cardH, raioCard);
 
-    // 3. Área do retrato à esquerda
-    desenharRetratoCardBrawler(item.id, cxCard + 3, cyCard + 3, retratoW - 3, retratoH - 3, 10);
+    // 3. Retrato preenchendo todo o interior do card
+    desenharRetratoCardBrawler(item.id, cxCard + 3, cyCard + 3, cardW - 6, cardH - 6, raioCard - 2);
 
-    // 4. Barra de progresso de troféus na base do retrato
-    let barX = cxCard + 18;
-    let barY = cyCard + retratoH;
-    let barW = retratoW - 21;
-    let barH = barraBaseH - 3;
-
-    // Fundo escuro da barra
-    noStroke();
-    fill(24, 30, 44);
-    rect(barX, barY, barW, barH, 0, 0, 0, 6);
-
-    // Preenchimento azul ciano
-    let fillW = barW * infoStats.prog;
-    fill(42, 185, 255);
-    rect(barX, barY, fillW, barH, 0, 0, 0, 6);
-
-    // Brilho superior na barra azul
-    fill(125, 222, 255, 175);
-    rect(barX, barY + 1.5, fillW, 3.5);
-
-    // Divisória preta entre retrato e barra azul
-    stroke(12, 16, 24);
-    strokeWeight(2.5);
-    line(cxCard + 2, barY, cxCard + retratoW, barY);
-
-    // 5. Coluna lateral direita (Barra roxa de Hipercarga)
-    let colX = cxCard + retratoW;
-    let colY = cyCard + 3;
-    let colH = cardH - 6;
-
-    noStroke();
-    fill(205, 38, 248);
-    rect(colX, colY, ladoW - 3, colH, 4, 10, 10, 4);
-
-    // Brilho lateral esquerdo da barra roxa
-    fill(238, 115, 255, 130);
-    rect(colX + 2, colY + 4, 5, colH - 8, 3);
-
-    // Contorno externo geral do card e divisória vertical
+    // 4. Contorno externo preto estilo Brawl Stars
     noFill();
     stroke(12, 16, 24);
-    strokeWeight(3.5);
+    strokeWeight(4);
     rect(cxCard, cyCard, cardW, cardH, raioCard);
-    line(colX, cyCard + 2, colX, cyCard + cardH - 2);
 
-    // Destaque sutil ao passar o mouse
-    if (hover) {
-      stroke(255, 225, 65, 210);
-      strokeWeight(2.2);
+    // 5. Destaque na borda se estiver selecionado ou com mouse em cima
+    if (selecionado) {
+      stroke(255, 215, 45);
+      strokeWeight(2.6);
+      rect(cxCard + 1.5, cyCard + 1.5, cardW - 3, cardH - 3, raioCard - 1);
+    } else if (hover) {
+      stroke(255, 255, 255, 190);
+      strokeWeight(2);
       rect(cxCard + 1.5, cyCard + 1.5, cardW - 3, cardH - 3, raioCard - 1);
     }
 
-    // 6. Coração rosa no canto superior direito do retrato (quando selecionado)
-    if (selecionado) {
-      desenharCoracaoFavoritoCard(cxCard + retratoW - 18, cyCard + 19, 1.0);
-    }
-
-    // 7. Nome do Brawler no canto inferior direito do retrato
-    textAlign(RIGHT, BOTTOM);
+    // 6. Nome do Brawler no canto inferior esquerdo (sem troféus, maestria ou coração)
+    textAlign(LEFT, BOTTOM);
     textStyle(BOLD);
-    textSize(19);
+    textSize(21);
     stroke(10, 14, 22, 255);
-    strokeWeight(4.5);
+    strokeWeight(4.8);
     fill(255);
-    text(item.nome, cxCard + retratoW - 8, barY - 4);
-    noStroke();
-
-    // 8. Escudo de Ranque (1) transbordando no canto inferior esquerdo + Troféus
-    let escudoX = cxCard + 13;
-    let escudoY = cyCard + cardH - 9;
-    desenharEscudoRanqueCard(escudoX, escudoY, 27, infoStats.ranque);
-
-    textAlign(LEFT, CENTER);
-    textStyle(BOLD);
-    textSize(14.5);
-    stroke(10, 14, 22, 255);
-    strokeWeight(4);
-    fill(255);
-    text(infoStats.trofeus, escudoX + 18, barY + barH / 2 - 1);
-    noStroke();
-
-    // 9. Os 3 ícones da coluna direita (Acessório, Poder de Estrela, Hipercarga)
-    let centroColX = colX + (ladoW - 3) / 2;
-    desenharIconeAcessorioCard(centroColX, cyCard + 54, 12.5);
-    desenharIconePoderEstrelaCard(centroColX, cyCard + 88, 13.5);
-    desenharChamaHipercarga(centroColX, cyCard + 123, 12.5, false, 255);
-
-    // 10. Chama de Hipercarga + Nível "11" transbordando no topo direito
-    let badgeX = centroColX;
-    let badgeY = cyCard + 12;
-    desenharChamaHipercarga(badgeX, badgeY, 20, true, 255);
-
-    textAlign(CENTER, CENTER);
-    textStyle(BOLD);
-    textSize(17);
-    stroke(10, 14, 22, 255);
-    strokeWeight(4.2);
-    fill(255);
-    text("11", badgeX, badgeY + 2);
+    text(item.nome, cxCard + 12, cyCard + cardH - 9);
     noStroke();
   }
 
@@ -3526,12 +3446,12 @@ function tratarCliqueCanvas(e, toqueX, toqueY) {
 
     if (cy > 64) {
       let cols = 3;
-      let cardW = 248;
+      let cardW = 252;
       let cardH = 148;
-      let gapX = 20;
-      let gapY = 22;
+      let gapX = 18;
+      let gapY = 24;
       let startX = (width - (cols * cardW + (cols - 1) * gapX)) / 2;
-      let startY = 88 - scrollBrawlers;
+      let startY = 92 - scrollBrawlers;
 
       for (let i = 0; i < DADOS_BRAWLERS.length; i++) {
         let col = i % cols;
@@ -5853,18 +5773,11 @@ function desenharHUD() {
     fill(255);
     textSize(11);
     textAlign(LEFT, CENTER);
-    let acertosTexto = "8 acertos";
-    if (jogador.tipo === "ASH") acertosTexto = "7 acertos";
-    else if (jogador.tipo === "TRUNK") acertosTexto = "8 acertos";
-    else if (jogador.tipo === "COLT") acertosTexto = "12 balas";
-    else if (jogador.tipo === "BARLEY") acertosTexto = "10 acertos";
 
     let comBola = modoSelecionado === "FUTEBRAWL" && bola && bola.posse === jogador;
-    let labelSuper = "SUPER (" + acertosTexto + "):";
+    let labelSuper = "SUPER:";
     if (jogador.superCarga >= 100) {
-      labelSuper = comBola
-        ? "SUPER CHUTE (DIR / ESPAÇO)!"
-        : "SUPER PRONTA (DIR / ESPAÇO)!";
+      labelSuper = comBola ? "SUPER CHUTE PRONTO!" : "SUPER PRONTA!";
     }
     text(labelSuper, 25, height - 45);
 
@@ -5902,7 +5815,7 @@ function desenharHUD() {
         : color(220, 235, 255)
     );
     textSize(10);
-    text("DISPARO (SCROLL):", badgeMiraX + 10, height - 45);
+    text("DISPARO:", badgeMiraX + 10, height - 45);
     textSize(12);
     text(
       modoMira === "SUPER"
@@ -5915,17 +5828,8 @@ function desenharHUD() {
     textAlign(CENTER, CENTER);
   }
 
-  if (!ehMobile) {
-    fill(255, 230, 100);
-    textSize(11);
-    textAlign(RIGHT, CENTER);
-    text("WASD: Mover | Esq: Disparar | Dir/Espaço: Super | Scroll: Trocar | ESC: Tela Cheia", width - 15, height - 22);
-    textAlign(CENTER, CENTER);
-  }
-
   desenharControlesMobile();
 }
-
 // ==========================================
 // TELA DE VITÓRIA / DERROTA / EMPATE ESTILO BRAWL STARS
 // ==========================================
