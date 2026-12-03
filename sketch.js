@@ -328,49 +328,49 @@ const DADOS_BRAWLERS = [
     id: "ASH",
     nome: "ASH",
     classe: "TANQUE",
-    raridade: "Épico",
+    raridade: "ÉPICO",
     corTema: [170, 55, 255],
     vida: "11800",
     velocidade: "Rápida",
     ataque: "1600",
     super: "RATOS AJUDANTES",
-    desc: "Ash varre o lixo da arena com sua vassoura. Quanto mais dano recebe ou causa, mais sua Fúria sobe, aumentando velocidade e dano.",
+    bio: "Ash varre o lixo da arena com sua vassoura. Quanto mais dano recebe ou causa, mais sua Fúria sobe, aumentando velocidade e dano."
   },
   {
     id: "TRUNK",
     nome: "TRUNK",
     classe: "TANQUE",
-    raridade: "Épico",
+    raridade: "ÉPICO",
     corTema: [210, 95, 45],
     vida: "10400",
     velocidade: "Normal",
     ataque: "2100",
     super: "INVESTIDA DA COLÔNIA",
-    desc: "Um tronco oco controlado por uma colônia de formigas. Gira causando mais dano na borda e espalha formigas que fortalecem o grupo.",
+    bio: "Um tronco oco controlado por uma colônia de formigas. Gira causando mais dano na borda e espalha formigas que fortalecem o grupo."
   },
   {
     id: "COLT",
     nome: "COLT",
     classe: "DESTRUIDOR",
-    raridade: "Raro",
+    raridade: "RARO",
     corTema: [65, 175, 255],
     vida: "6200",
     velocidade: "Normal",
     ataque: "6 x 720",
     super: "TEMPESTADE DE BALAS",
-    desc: "Atirador de longo alcance que dispara rajadas precisas com seus dois revólveres. Seu Super destrói paredes e alcanca muito longe.",
+    bio: "Atirador de longo alcance que dispara rajadas precisas com seus dois revólveres. Seu Super destrói paredes e alcança muito longe."
   },
   {
     id: "BARLEY",
     nome: "BARLEY",
     classe: "DETONADOR",
-    raridade: "Raro",
+    raridade: "RARO",
     corTema: [75, 215, 110],
     vida: "5400",
     velocidade: "Normal",
     ataque: "1600",
     super: "ÚLTIMA RODADA",
-    desc: "Lança garrafas por cima de obstáculos, criando poças ácidas que causam dano contínuo e controlam áreas inteiras do mapa.",
+    bio: "Lança garrafas por cima de obstáculos, criando poças ácidas que causam dano contínuo e controlam áreas inteiras do mapa."
   }
 ];
 
