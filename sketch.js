@@ -2702,7 +2702,7 @@ function desenharTelaDetalhesBrawler() {
   vertex(0, 190);
   endShape(CLOSE);
 
-  fill(info.corFaixa[0], info.corFaixa[1], info.corFaixa[2]);
+  fill(info.corTema[0], info.corTema[1], info.corTema[2]);
   stroke(20);
   strokeWeight(3);
   beginShape();
@@ -2724,7 +2724,7 @@ function desenharTelaDetalhesBrawler() {
   stroke(15, 18, 28, 245);
   strokeWeight(3);
   ellipse(34, 156, 18, 18);
-  fill(info.corFaixa[0], info.corFaixa[1], info.corFaixa[2]);
+  fill(info.corTema[0], info.corTema[1], info.corTema[2]);
   noStroke();
   ellipse(34, 156, 8, 8);
 
@@ -2806,7 +2806,7 @@ function desenharTelaDetalhesBrawler() {
     56,
     color(55, 205, 75),
     "SAÚDE",
-    info.saude,
+    info.vida,
     "CORACAO"
   );
 
@@ -2828,7 +2828,7 @@ function desenharTelaDetalhesBrawler() {
     56,
     color(250, 185, 25),
     "SUPER",
-    info.superNome,
+    info.super,
     "SUPER"
   );
 }
