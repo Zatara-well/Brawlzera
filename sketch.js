@@ -328,49 +328,49 @@ const DADOS_BRAWLERS = [
     id: "ASH",
     nome: "ASH",
     classe: "TANQUE",
-    raridade: "ÉPICO",
-    corFaixa: [175, 55, 225],
-    saude: "4500",
-    ataque: "750",
-    superNome: "ROEDORES ROBÓTICOS",
-    descCurta: "Fúria em 3 etapas (+dano e +vel)",
-    bio: "Ash fica furioso com toda a sujeira que precisa limpar no castelo. Quanto mais apanha ou bate, mais rápido e forte ele fica!"
+    raridade: "Épico",
+    corTema: [170, 55, 255],
+    vida: "11800",
+    velocidade: "Rápida",
+    ataque: "1600",
+    super: "RATOS AJUDANTES",
+    desc: "Ash varre o lixo da arena com sua vassoura. Quanto mais dano recebe ou causa, mais sua Fúria sobe, aumentando velocidade e dano.",
   },
   {
     id: "TRUNK",
     nome: "TRUNK",
     classe: "TANQUE",
-    raridade: "ÉPICO",
-    corFaixa: [175, 55, 225],
-    saude: "5000",
-    ataque: "650",
-    superNome: "MOVIDO A VINGANÇA",
-    descCurta: "Terra dá +dano e +vel • Super engancha",
-    bio: "Trunk é uma árvore de aparência um tanto peculiar. Será que é porque, na verdade, estamos falando de uma colônia de formigas superinteligentes controlando uma árvore mecânica? Não, não pode ser. Que absurdo!"
+    raridade: "Épico",
+    corTema: [210, 95, 45],
+    vida: "10400",
+    velocidade: "Normal",
+    ataque: "2100",
+    super: "INVESTIDA DA COLÔNIA",
+    desc: "Um tronco oco controlado por uma colônia de formigas. Gira causando mais dano na borda e espalha formigas que fortalecem o grupo.",
   },
   {
     id: "COLT",
     nome: "COLT",
     classe: "DESTRUIDOR",
-    raridade: "RARO",
-    corFaixa: [50, 205, 50],
-    saude: "2800",
-    ataque: "6 x 250",
-    superNome: "TREM-BALA",
-    descCurta: "Rajada rápida de 6 balas",
-    bio: "Todo mundo que visita o Starr Park quer ver o Colt de perto, pois o cara é boa-pinta, carismático e cheio de truques com suas pistolas. A única que não entende o sucesso dele é a Shelly."
+    raridade: "Raro",
+    corTema: [65, 175, 255],
+    vida: "6200",
+    velocidade: "Normal",
+    ataque: "6 x 720",
+    super: "TEMPESTADE DE BALAS",
+    desc: "Atirador de longo alcance que dispara rajadas precisas com seus dois revólveres. Seu Super destrói paredes e alcanca muito longe.",
   },
   {
     id: "BARLEY",
     nome: "BARLEY",
     classe: "DETONADOR",
-    raridade: "RARO",
-    corFaixa: [50, 205, 50],
-    saude: "2600",
-    ataque: "400",
-    superNome: "SAIDEIRA",
-    descCurta: "Garrafas por cima das paredes",
-    bio: "Um barman-robô projetado para preparar bebidas e entreter clientes, Barley faz questão de deixar o bar sempre brilhando. Se precisar, ele usa os baderneiros como pano de chão."
+    raridade: "Raro",
+    corTema: [75, 215, 110],
+    vida: "5400",
+    velocidade: "Normal",
+    ataque: "1600",
+    super: "ÚLTIMA RODADA",
+    desc: "Lança garrafas por cima de obstáculos, criando poças ácidas que causam dano contínuo e controlam áreas inteiras do mapa.",
   }
 ];
 
@@ -6185,21 +6185,21 @@ class Brawler {
     // vida maxima velocidade e dano base!//
     ////////////////////////////////////////
     if (this.tipo === "ASH") {
-      this.vidaMax = 4500;
+      this.vidaMax = 11800;
       this.velocidade = 2.65;
-      this.danoBase = 750;
+      this.danoBase = 1600;
     } else if (this.tipo === "TRUNK") {
-      this.vidaMax = 5000;
+      this.vidaMax = 10400;
       this.velocidade = 2.5;
-      this.danoBase = 700;
+      this.danoBase = 2100;
     } else if (this.tipo === "COLT") {
-      this.vidaMax = 2800;
+      this.vidaMax = 6200;
       this.velocidade = 2.7;
-      this.danoBase = 250;
+      this.danoBase = 720;
     } else if (this.tipo === "BARLEY") {
-      this.vidaMax = 2600;
+      this.vidaMax = 5400;
       this.velocidade = 2.35;
-      this.danoBase = 400;
+      this.danoBase = 1600;
     }
     this.vida = this.vidaMax;
   }
