@@ -1916,11 +1916,11 @@ function desenharTrunk3DFrontal(x, y, escala) {
   noFill();
   line(-34, 34, -52, 42);
 
-  fill(238, 62, 138);
+  fill(128, 38, 116);
   stroke(16, 20, 32);
   strokeWeight(2.8);
   ellipse(-56, 46, 28, 26);
-  fill(255, 118, 178);
+  fill(168, 62, 152);
   noStroke();
   ellipse(-58, 42, 14, 10);
 
@@ -2350,7 +2350,8 @@ function desenharRetratoCardBrawler(id, x, y, w, h, raioCanto = 12) {
     translate(54, 12);
     rotate(-0.22);
 
-    fill(128, 34, 96);
+    // Tampa metálica superior
+    fill(105, 118, 138);
     stroke(12, 16, 24);
     strokeWeight(4.2);
     beginShape();
@@ -2360,25 +2361,29 @@ function desenharRetratoCardBrawler(id, x, y, w, h, raioCanto = 12) {
     vertex(-6, -24);
     endShape(CLOSE);
 
-    fill(192, 66, 134);
+    // Corpo do tanque/frasco em roxo-vinho (como no Brawl Stars)
+    fill(128, 38, 116);
     stroke(12, 16, 24);
     strokeWeight(4.5);
     ellipse(0, 12, 64, 68);
 
+    // Brilho e rachadura/detalhe
     noStroke();
-    fill(218, 92, 158, 150);
+    fill(164, 58, 148, 160);
     ellipse(8, 14, 40, 44);
-    stroke(118, 32, 82);
+    stroke(78, 18, 72);
     strokeWeight(2.2);
     line(-18, 16, -13, 21);
     line(-11, 23, -7, 26);
 
+    // Cinta dourada
     fill(218, 202, 102);
     stroke(12, 16, 24);
     strokeWeight(4.2);
     rect(-32, -24, 64, 12, 6);
 
-    fill(128, 34, 96);
+    // Aro superior roxo-escuro
+    fill(88, 24, 82);
     beginShape();
     vertex(-35, -12);
     bezierVertex(-33, -26, 33, -26, 35, -12);
@@ -2580,6 +2585,9 @@ function desenharTelaBrawlers() {
   let startX = (width - (cols * cardW + (cols - 1) * gapX)) / 2;
   let startY = 92 - scrollBrawlers;
 
+  // Troféus exibidos na barra inferior de cada brawler
+  const trofeusMock = { ASH: "977", TRUNK: "714", COLT: "842", BARLEY: "650" };
+
   for (let i = 0; i < DADOS_BRAWLERS.length; i++) {
     let item = DADOS_BRAWLERS[i];
     let col = i % cols;
@@ -2596,26 +2604,82 @@ function desenharTelaBrawlers() {
       mouseY <= cyCard + cardH;
 
     let raioCard = 12;
+    let painelDirW = 42;
+    let barraInfH = 22;
+    let retratoW = cardW - painelDirW - 4;
+    let retratoH = cardH - barraInfH - 4;
 
-    // 1. Sombra inferior sólida do card
+    // 1. Sombra inferior do card
     noStroke();
     fill(8, 12, 22, 245);
     rect(cxCard, cyCard + 5, cardW, cardH, raioCard);
 
-    // 2. Fundo base preto do card inteiro
+    // 2. Base preta do card
     fill(12, 16, 24);
     rect(cxCard, cyCard, cardW, cardH, raioCard);
 
-    // 3. Retrato preenchendo todo o interior do card
-    desenharRetratoCardBrawler(item.id, cxCard + 3, cyCard + 3, cardW - 6, cardH - 6, raioCard - 2);
+    // 3. Retrato do Brawler (área principal esquerda)
+    desenharRetratoCardBrawler(item.id, cxCard + 3, cyCard + 3, retratoW, retratoH, 9);
 
-    // 4. Contorno externo preto estilo Brawl Stars
+    // 4. Barra inferior escura (troféus)
+    let barX = cxCard + 3;
+    let barY = cyCard + retratoH + 3;
+    fill(18, 22, 32);
+    rect(barX, barY, retratoW, barraInfH, 0, 0, 8, 8);
+
+    // Barra azul de progresso de troféus
+    fill(45, 168, 255);
+    rect(barX + 18, barY + 5, retratoW * 0.62, 11, 3);
+    fill(115, 205, 255, 160);
+    rect(barX + 19, barY + 6, retratoW * 0.62 - 2, 4, 2);
+
+    // Número de troféus
+    textAlign(LEFT, CENTER);
+    textStyle(BOLD);
+    textSize(11);
+    stroke(10, 14, 22);
+    strokeWeight(2.8);
+    fill(255);
+    text(trofeusMock[item.id] || "750", barX + 22, barY + 11);
+    noStroke();
+
+    // 5. Coluna lateral direita roxa (Nível + Acessório + Poder de Estrela + Hipercarga)
+    let sideX = cxCard + cardW - painelDirW - 1;
+    let sideY = cyCard + 2;
+    let sideH = cardH - 4;
+    let centroSideX = sideX + painelDirW / 2;
+
+    fill(198, 42, 232);
+    stroke(12, 16, 24);
+    strokeWeight(2.5);
+    rect(sideX, sideY, painelDirW, sideH, 0, 10, 10, 0);
+
+    // Chama roxa brilhante no topo + número "11"
+    desenharChamaHipercarga(centroSideX, sideY + 14, 17, true, 255);
+    textAlign(CENTER, CENTER);
+    textStyle(BOLD);
+    textSize(14);
+    stroke(12, 16, 24);
+    strokeWeight(3.2);
+    fill(255);
+    text("11", centroSideX, sideY + 16);
+    noStroke();
+
+    // Ícone verde de Acessório
+    desenharIconeAcessorioCard(centroSideX, sideY + 52, 11);
+
+    // Ícone amarelo de Poder de Estrela
+    desenharIconePoderEstrelaCard(centroSideX, sideY + 84, 11.5);
+
+    // Ícone de Hipercarga na base
+    desenharChamaHipercarga(centroSideX, sideY + 120, 11.5, false, 235);
+
+    // 6. Contorno externo do card
     noFill();
     stroke(12, 16, 24);
     strokeWeight(4);
     rect(cxCard, cyCard, cardW, cardH, raioCard);
 
-    // 5. Destaque na borda se estiver selecionado ou com mouse em cima
     if (selecionado) {
       stroke(255, 215, 45);
       strokeWeight(2.6);
@@ -2626,14 +2690,22 @@ function desenharTelaBrawlers() {
       rect(cxCard + 1.5, cyCard + 1.5, cardW - 3, cardH - 3, raioCard - 1);
     }
 
-    // 6. Nome do Brawler no canto inferior esquerdo (sem troféus, maestria ou coração)
-    textAlign(LEFT, BOTTOM);
+    // 7. Coração no canto superior direito do retrato (no brawler selecionado)
+    if (selecionado) {
+      desenharCoracaoFavoritoCard(cxCard + retratoW - 14, cyCard + 18, 0.95);
+    }
+
+    // 8. Escudo de Ranque "1" no canto inferior esquerdo
+    desenharEscudoRanqueCard(cxCard + 11, cyCard + cardH - 12, 26, "1");
+
+    // 9. Nome do Brawler alinhado à direita do retrato, acima da barra azul
+    textAlign(RIGHT, BOTTOM);
     textStyle(BOLD);
-    textSize(21);
+    textSize(18);
     stroke(10, 14, 22, 255);
-    strokeWeight(4.8);
+    strokeWeight(4.5);
     fill(255);
-    text(item.nome, cxCard + 12, cyCard + cardH - 9);
+    text(item.nome, cxCard + retratoW - 4, barY - 2);
     noStroke();
   }
 
